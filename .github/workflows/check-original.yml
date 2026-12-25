@@ -22,7 +22,7 @@ jobs:
       ORIGINAL: professorjun/Edgeever-Rain_and_Snow_Background_Plugin
       TRIAL: ${{ inputs.trial_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Keep the daily check switched on (GitHub pauses it after 60 quiet days)
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/check-original.yml/enable"
       - name: Look for a new release
