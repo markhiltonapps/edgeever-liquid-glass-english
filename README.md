@@ -10,4 +10,8 @@ Changes from the original:
 
 To install: in EdgeEver, open Plugins, choose Install from URL, and paste this repository's address.
 
+## Updates from the original
+
+Each day a GitHub Action looks for a new release of the original. When there is one, it saves an English draft on a branch and opens an issue with what still needs translating or checking. It never releases anything: every version is reviewed and tested first.
+
 MIT License, copyright (c) 2026 LWY. See LICENSE and THIRD_PARTY_NOTICES.md.

@@ -1,0 +1,58 @@
+name: Check the original for updates
+# Drafts an English version on a branch and opens an issue. Never releases, and never runs the original's code.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      trial_tag:
+        description: "Trial only: draft this release of the original, even if it is old"
+        required: false
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: check-original
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGINAL: professorjun/Edgeever-Rain_and_Snow_Background_Plugin
+      TRIAL: ${{ inputs.trial_tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the daily check switched on (GitHub pauses it after 60 quiet days)
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/check-original.yml/enable"
+      - name: Look for a new release
+        id: look
+        run: |
+          set -euo pipefail
+          tag="${TRIAL:-$(gh api "repos/$ORIGINAL/releases/latest" --jq .tag_name)}"
+          [[ "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Unexpected version name from the original"; exit 1; }
+          have="$(jq -r .version original.json)"; new="${tag#v}"
+          newest="$(printf '%s\n%s\n' "$have" "$new" | sort -V | tail -1)"
+          if [ -z "$TRIAL" ] && { [ "$new" = "$have" ] || [ "$newest" = "$have" ]; }; then echo "Up to date with $have"; exit 0; fi
+          if git ls-remote --exit-code --heads origin "draft/$new" >/dev/null; then echo "Draft $new already exists"; exit 0; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"; echo "have=$have" >> "$GITHUB_OUTPUT"
+      - name: Draft the English version
+        if: steps.look.outputs.tag
+        env:
+          TAG: ${{ steps.look.outputs.tag }}
+          NEW: ${{ steps.look.outputs.new }}
+          HAVE: ${{ steps.look.outputs.have }}
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/original"; mkdir -p "$tmp"
+          gh release download "$TAG" -R "$ORIGINAL" -D "$tmp" -p main.js -p manifest.json -p styles.css
+          python3 -I tools/translate.py "$tmp" "$RUNNER_TEMP/english" "$RUNNER_TEMP/report.md"
+          if ! node --check --input-type=module < "$RUNNER_TEMP/english/main.js"; then printf '\n**The draft has a code error and must be fixed before testing.**\n' >> "$RUNNER_TEMP/report.md"; fi
+          cp "$RUNNER_TEMP"/english/* .
+          printf '{ "version": "%s" }\n' "$NEW" > original.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "draft/$NEW"; git add main.js manifest.json styles.css original.json
+          git commit -q -m "Draft English version of $NEW"; git push -q origin "draft/$NEW"
+          { cat "$RUNNER_TEMP/report.md"; printf '\nAuthor'"'"'s notes: https://github.com/%s/releases/tag/%s\nAuthor'"'"'s changes: https://github.com/%s/compare/v%s...%s\nDraft files: branch `draft/%s`\n\nTo go ahead, ask Claude: "Review the Liquid Glass draft %s".\n' "$ORIGINAL" "$TAG" "$ORIGINAL" "$HAVE" "$TAG" "$NEW" "$NEW"; } > "$RUNNER_TEMP/issue.md"
+          head -c 60000 "$RUNNER_TEMP/issue.md" > "$RUNNER_TEMP/body.md"
+          gh issue create --title "${TRIAL:+[Trial] }Liquid Glass $NEW is ready to review" --body-file "$RUNNER_TEMP/body.md" --assignee "$GITHUB_REPOSITORY_OWNER"
