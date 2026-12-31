@@ -30,6 +30,14 @@ html[data-ee-lg-active="true"] {
   --surface-tinted-glass: rgba(248, 250, 252, 0.78);
   --surface-solid-content: rgba(250, 251, 252, 0.94);
 
+  /* Light translucent glass tokens for rich prose surfaces (tables, quotes, code) & AI sidebar */
+  --ee-lg-surface-prose: rgba(255, 255, 255, 0.30);
+  --ee-lg-surface-prose-strong: rgba(255, 255, 255, 0.44);
+  --ee-lg-surface-prose-stripe: rgba(255, 255, 255, 0.16);
+  --ee-lg-surface-prose-border: rgba(22, 28, 34, 0.14);
+  --ee-lg-surface-prose-edge: rgba(255, 255, 255, 0.62);
+  --ee-lg-surface-prose-blur: 6px;
+
   /* Crisp Optical Glass Cut-Edge Specular Highlights (pure white / neutral shadow only) */
   --ee-lg-pane-border: rgba(255, 255, 255, 0.62);
   --ee-lg-pane-shadow:
@@ -135,6 +143,13 @@ html.dark[data-ee-lg-active="true"] {
   --surface-clear-glass-on-light: rgba(22, 27, 32, 0.42);
   --surface-tinted-glass: rgba(18, 22, 27, 0.78);
   --surface-solid-content: rgba(18, 22, 27, 0.94);
+
+  --ee-lg-surface-prose: rgba(14, 18, 24, 0.36);
+  --ee-lg-surface-prose-strong: rgba(255, 255, 255, 0.10);
+  --ee-lg-surface-prose-stripe: rgba(255, 255, 255, 0.04);
+  --ee-lg-surface-prose-border: rgba(255, 255, 255, 0.14);
+  --ee-lg-surface-prose-edge: rgba(255, 255, 255, 0.18);
+  --ee-lg-surface-prose-blur: 6px;
 
   --ee-lg-pane-border: rgba(255, 255, 255, 0.16);
   --ee-lg-pane-shadow:
@@ -349,6 +364,20 @@ html[data-ee-lg-active="true"] .edgeever-workspace-editor {
   -webkit-backdrop-filter: blur(var(--ee-lg-pane-blur)) saturate(var(--ee-lg-pane-sat));
 }
 
+html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] {
+  --ee-lg-surface-prose: rgba(255, 255, 255, 0.22);
+  --ee-lg-surface-prose-strong: rgba(255, 255, 255, 0.34);
+  --ee-lg-surface-prose-stripe: rgba(255, 255, 255, 0.12);
+  --ee-lg-surface-prose-blur: 5px;
+}
+
+html.dark[data-ee-lg-active="true"][data-ee-lg-opacity="0"] {
+  --ee-lg-surface-prose: rgba(14, 18, 24, 0.26);
+  --ee-lg-surface-prose-strong: rgba(255, 255, 255, 0.08);
+  --ee-lg-surface-prose-stripe: rgba(255, 255, 255, 0.03);
+  --ee-lg-surface-prose-blur: 5px;
+}
+
 /* At 0% opacity, panels become strictly crystal-clear transparent glass with zero frosted haze */
 html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-sidebar,
 html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-memo-list,
@@ -371,8 +400,196 @@ html[data-ee-lg-active="true"] .edgeever-workspace-editor .edgeever-editor {
   background-color: transparent !important;
 }
 
+/* Blend Markdown source mode (CodeMirror 6 & mobile plain-text fallback) into glass/backdrop */
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-theme,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-editor,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-scroller,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-content,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-gutters,
+html[data-ee-lg-active="true"] .edgeever-markdown-source-editor .cm-gutter,
+html[data-ee-lg-active="true"] .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-ee-lg-active="true"] .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
+  border-color: transparent !important;
+}
+
 html[data-ee-lg-active="true"] .edgeever-workspace-editor .ProseMirror {
   color: var(--color-ink);
+}
+
+/* Dedicated adjustable translucent backdrop behind note body text (0%–90%) */
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-editor .ProseMirror {
+  background: var(--ee-lg-text-bg) !important;
+  background-color: var(--ee-lg-text-bg) !important;
+  backdrop-filter: blur(var(--ee-lg-text-bg-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-text-bg-blur)) saturate(1.06);
+  border-radius: 16px;
+  border: 1px solid var(--ee-lg-text-bg-border);
+  box-shadow: var(--ee-lg-text-bg-shadow);
+  padding: 20px 28px 56px;
+}
+
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-markdown-source-editor .cm-editor,
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
+  background: var(--ee-lg-text-bg) !important;
+  background-color: var(--ee-lg-text-bg) !important;
+  backdrop-filter: blur(var(--ee-lg-text-bg-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-text-bg-blur)) saturate(1.06);
+  border-radius: 16px;
+  border: 1px solid var(--ee-lg-text-bg-border) !important;
+  box-shadow: var(--ee-lg-text-bg-shadow);
+}
+
+/* ==========================================================================
+ * Light Translucent Glass Surfaces: Rich Tables, Quotes, Code Blocks & AI Sidebar
+ * ========================================================================== */
+
+/* Markdown & ProseMirror tables */
+html[data-ee-lg-active="true"] .ProseMirror .tableWrapper,
+html[data-ee-lg-active="true"] .markdown-content .tableWrapper {
+  background: var(--ee-lg-surface-prose) !important;
+  border-color: var(--ee-lg-surface-prose-edge) !important;
+  backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+  box-shadow:
+    0 4px 16px rgba(12, 18, 24, 0.06),
+    inset 0 1px 0 var(--ee-lg-surface-prose-edge) !important;
+}
+
+html[data-ee-lg-active="true"] .ProseMirror th,
+html[data-ee-lg-active="true"] .markdown-content th {
+  background: var(--ee-lg-surface-prose-strong) !important;
+  border-color: var(--ee-lg-surface-prose-border) !important;
+  color: rgb(var(--slate-950-rgb)) !important;
+}
+
+html[data-ee-lg-active="true"] .ProseMirror td,
+html[data-ee-lg-active="true"] .markdown-content td {
+  background: transparent !important;
+  border-color: var(--ee-lg-surface-prose-border) !important;
+}
+
+html[data-ee-lg-active="true"] .ProseMirror tbody:where(:has(> tr:first-child > th)) > tr:nth-child(2n+3) > td,
+html[data-ee-lg-active="true"] .ProseMirror tbody:where(:not(:has(> tr:first-child > th))) > tr:nth-child(even) > td,
+html[data-ee-lg-active="true"] .markdown-content tbody:where(:has(> tr:first-child > th)) > tr:nth-child(2n+3) > td,
+html[data-ee-lg-active="true"] .markdown-content tbody:where(:not(:has(> tr:first-child > th))) > tr:nth-child(even) > td {
+  background: var(--ee-lg-surface-prose-stripe) !important;
+}
+
+/* Blockquotes, code blocks & inline code */
+html[data-ee-lg-active="true"] .ProseMirror blockquote,
+html[data-ee-lg-active="true"] .markdown-content blockquote {
+  background: var(--ee-lg-surface-prose) !important;
+  border: 1px solid var(--ee-lg-surface-prose-edge);
+  border-left: 3px solid var(--ee-lg-surface-prose-border);
+  color: rgb(var(--slate-900-rgb));
+  backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+}
+
+html[data-ee-lg-active="true"] .ProseMirror pre,
+html[data-ee-lg-active="true"] .markdown-content pre,
+html[data-ee-lg-active="true"] .ProseMirror .edgeever-code-source {
+  background: var(--ee-lg-surface-prose) !important;
+  border-color: var(--ee-lg-surface-prose-edge) !important;
+  backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+}
+
+html[data-ee-lg-active="true"] .ProseMirror :is(.edgeever-code-block, .edgeever-notebook-code) .edgeever-code-header {
+  background: var(--ee-lg-surface-prose-strong) !important;
+  border-color: var(--ee-lg-surface-prose-edge) !important;
+}
+
+html[data-ee-lg-active="true"] .ProseMirror :not(pre) > code,
+html[data-ee-lg-active="true"] .markdown-content :not(pre) > code {
+  background: var(--ee-lg-surface-prose-strong) !important;
+  border: 1px solid var(--ee-lg-surface-prose-border);
+  color: rgb(var(--slate-950-rgb));
+}
+
+/* Right-side AI Assistant Sidebar (AiSidebar.tsx) */
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"]:not([class*="fixed"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"]:not([class*="fixed"]) > div[class*="bg-card"] {
+  background: var(--ee-lg-pane-list-bg) !important;
+  border-left-color: var(--ee-lg-surface-prose-edge) !important;
+  backdrop-filter: blur(var(--ee-lg-pane-blur)) saturate(var(--ee-lg-pane-sat));
+  -webkit-backdrop-filter: blur(var(--ee-lg-pane-blur)) saturate(var(--ee-lg-pane-sat));
+}
+
+html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] #root aside[class*="bg-card"]:not([class*="fixed"]) > div[class*="bg-card"] {
+  background: var(--ee-lg-surface-prose) !important;
+  backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.05);
+  -webkit-backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.05);
+}
+
+/* Narrow-viewport floating AI drawer keeps tinted glass so it stays legible over editor text */
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"][class*="fixed"],
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"][class*="fixed"] > div[class*="bg-card"] {
+  background: var(--surface-tinted-glass) !important;
+  border-left-color: var(--ee-lg-surface-prose-edge) !important;
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] > div > div[class*="bg-card"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] .border-slate-200 {
+  border-color: var(--ee-lg-surface-prose-border) !important;
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] [data-slot="input-group"],
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] form [class*="bg-card"],
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] ul[class*="bg-card"],
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] [data-selection-pin] {
+  background: var(--ee-lg-surface-prose-strong) !important;
+  border-color: var(--ee-lg-surface-prose-edge) !important;
+  backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+  -webkit-backdrop-filter: blur(var(--ee-lg-surface-prose-blur)) saturate(1.06);
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] button[class*="border"]:not([class*="bg-slate-900"]):not([disabled]) {
+  background-color: var(--ee-lg-surface-prose-strong) !important;
+  border-color: var(--ee-lg-surface-prose-edge) !important;
+}
+
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] textarea,
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] input {
+  background-color: transparent !important;
+}
+
+/* High-contrast text tokens inside translucent AI sidebar */
+html[data-ee-lg-active="true"] #root aside[class*="bg-card"] {
+  --slate-950-rgb: 10 14 18;
+  --slate-900-rgb: 14 19 24;
+  --slate-800-rgb: 22 28 34;
+  --slate-700-rgb: 30 37 44;
+  --slate-600-rgb: 40 48 56;
+  --slate-500-rgb: 52 61 70;
+  --slate-400-rgb: 72 82 92;
+  --muted-foreground: 208 16% 24%;
+}
+
+html.dark[data-ee-lg-active="true"] #root aside[class*="bg-card"] {
+  --slate-950-rgb: 252 254 255;
+  --slate-900-rgb: 246 249 252;
+  --slate-800-rgb: 236 241 246;
+  --slate-700-rgb: 224 231 238;
+  --slate-600-rgb: 210 219 228;
+  --slate-500-rgb: 194 205 216;
+  --slate-400-rgb: 176 188 200;
+  --muted-foreground: 210 18% 80%;
 }
 
 /* Deepened high-contrast typography tokens inside transparent sidebar, memo list & editor
@@ -404,12 +621,23 @@ html.dark[data-ee-lg-active="true"] .edgeever-workspace-editor {
 }
 
 /* Subtle readability veil on text when panels are set to 0% full transparency */
-html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-editor .ProseMirror {
+html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-editor .ProseMirror,
+html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-markdown-source-editor .cm-content,
+html[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
 }
 
-html.dark[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-editor .ProseMirror {
+html.dark[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-workspace-editor .ProseMirror,
+html.dark[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-markdown-source-editor .cm-content,
+html.dark[data-ee-lg-active="true"][data-ee-lg-opacity="0"] .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* Drop 0%-panel text-shadow once a dedicated note text backdrop is active */
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-workspace-editor .ProseMirror,
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-markdown-source-editor .cm-content,
+html[data-ee-lg-active="true"]:not([data-ee-lg-text-bg-opacity="0"]) .edgeever-editor textarea[data-edgeever-mobile-editor="plain-textarea"] {
+  text-shadow: none;
 }
 
 /* Clean Transparent Glass Note Cards */
@@ -662,7 +890,12 @@ html[data-ee-lg-active="true"] [data-ee-lg-override-mode="frosted"] {
 html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] [data-ee-lg-role],
 html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .edgeever-workspace-sidebar,
 html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .edgeever-workspace-memo-list,
-html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .edgeever-workspace-editor {
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .edgeever-workspace-editor,
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] #root aside[class*="bg-card"] > div[class*="bg-card"],
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .ProseMirror .tableWrapper,
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .ProseMirror blockquote,
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .ProseMirror pre,
+html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .ProseMirror .edgeever-code-source {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   background: var(--surface-solid-content) !important;
@@ -673,7 +906,12 @@ html[data-ee-lg-active="true"][data-ee-lg-reduced-transparency="true"] .edgeever
   html[data-ee-lg-active="true"] [data-ee-lg-role],
   html[data-ee-lg-active="true"] .edgeever-workspace-sidebar,
   html[data-ee-lg-active="true"] .edgeever-workspace-memo-list,
-  html[data-ee-lg-active="true"] .edgeever-workspace-editor {
+  html[data-ee-lg-active="true"] .edgeever-workspace-editor,
+  html[data-ee-lg-active="true"] #root aside[class*="bg-card"] > div[class*="bg-card"],
+  html[data-ee-lg-active="true"] .ProseMirror .tableWrapper,
+  html[data-ee-lg-active="true"] .ProseMirror blockquote,
+  html[data-ee-lg-active="true"] .ProseMirror pre,
+  html[data-ee-lg-active="true"] .ProseMirror .edgeever-code-source {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: var(--surface-solid-content) !important;
@@ -699,7 +937,12 @@ html[data-ee-lg-active="true"][data-ee-lg-reduced-motion="true"] [data-ee-lg-tac
   html[data-ee-lg-active="true"] [data-ee-lg-role],
   html[data-ee-lg-active="true"] .edgeever-workspace-sidebar,
   html[data-ee-lg-active="true"] .edgeever-workspace-memo-list,
-  html[data-ee-lg-active="true"] .edgeever-workspace-editor {
+  html[data-ee-lg-active="true"] .edgeever-workspace-editor,
+  html[data-ee-lg-active="true"] #root aside[class*="bg-card"] > div[class*="bg-card"],
+  html[data-ee-lg-active="true"] .ProseMirror .tableWrapper,
+  html[data-ee-lg-active="true"] .ProseMirror blockquote,
+  html[data-ee-lg-active="true"] .ProseMirror pre,
+  html[data-ee-lg-active="true"] .ProseMirror .edgeever-code-source {
     backdrop-filter: none !important;
     background: Canvas !important;
     color: CanvasText !important;
@@ -1510,4 +1753,215 @@ html.dark .ee-lg-progress-pill {
   color: rgba(244, 248, 252, 0.92);
   background: rgba(16, 20, 26, 0.72);
   border-color: rgba(255, 255, 255, 0.16);
+}
+
+
+/* ==========================================================================
+ * Merged v4.0: Sumi-e Physics Controls & WebGPU/TSL 3D Widget Studio
+ * Pure achromatic architectural styling matching Liquid Glass design language.
+ * ========================================================================== */
+
+.ee-lg-inspector-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.ee-lg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ee-lg-physics-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 127, 127, 0.2);
+  background: rgba(127, 127, 127, 0.05);
+}
+
+.ee-lg-physics-bar[hidden] {
+  display: none !important;
+}
+
+.ee-lg-webgpu-pane {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.ee-lg-webgpu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 390px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.ee-lg-webgpu-item {
+  appearance: none;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  background: rgba(127, 127, 127, 0.06);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.ee-lg-webgpu-item strong {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.ee-lg-webgpu-item span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.ee-lg-webgpu-item[aria-pressed="true"] {
+  border-color: currentColor;
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.ee-lg-webgpu-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ee-lg-webgpu-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ee-lg-webgpu-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ee-lg-webgpu-stage {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 14px;
+  border: 1px solid rgba(127, 127, 127, 0.24);
+  background: radial-gradient(circle at 50% 35%, rgba(160, 174, 192, 0.14), rgba(12, 16, 20, 0.16));
+  overflow: hidden;
+}
+
+.ee-lg-webgpu-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ee-lg-file-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ee-lg-file-label:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@container (max-width: 640px) {
+  .ee-lg-webgpu-pane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ee-lg-webgpu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    max-height: 145px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+  }
+}
+
+/* Floating WebGPU/TSL 3D Corner Widget */
+.ee-lg-webgpu-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 20, 24, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.ee-lg-webgpu-widget__bar {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 11.5px;
+  cursor: grab;
+  user-select: none;
+  background: rgba(12, 16, 20, 0.68);
+  color: #f4f6f8;
+}
+
+.ee-lg-webgpu-widget__bar:active {
+  cursor: grabbing;
+}
+
+.ee-lg-webgpu-widget__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ee-lg-webgpu-widget__actions button {
+  appearance: none;
+  min-width: 26px;
+  min-height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.ee-lg-webgpu-widget__actions button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ee-lg-webgpu-widget__canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
